@@ -37,11 +37,11 @@
       <a href="#schulen">Für Schulen</a>
       <a href="#preise">Preise</a>
       <a href="#fragen">Fragen</a>
-      <a href="#" class="menu-only">Anmelden</a>
+      <a href="anmelden.html" class="menu-only" data-auth="login">Anmelden</a>
     </nav>
     <div class="top-actions">
-      <a href="#" class="link-quiet">Anmelden</a>
-      <a href="#preise" class="btn btn-ink btn-sm">Open360 öffnen</a>
+      <a href="anmelden.html" class="link-quiet" data-auth="login">Anmelden</a>
+      <a href="anmelden.html" class="btn btn-ink btn-sm" data-auth="open">Open360 öffnen</a>
     </div>
     <span class="progress" aria-hidden="true"></span>
     <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -62,7 +62,7 @@
         was du schon hast.
       </p>
       <div class="hero-cta fade-in" style="--d:.9s">
-        <a href="#preise" class="btn btn-ink">Open360 öffnen</a>
+        <a href="anmelden.html?modus=registrieren" class="btn btn-ink" data-auth="open">Open360 öffnen</a>
         <a href="#programme" class="btn btn-line">Programme ansehen</a>
         <p class="fine">Kostenlos. Ohne Kreditkarte, ohne Werbung.</p>
       </div>
@@ -640,7 +640,7 @@
         <div data-l="Versionsverlauf">30 Tage</div>
         <div data-l="Verwaltung" class="no">—</div>
         <div data-l="Support">Hilfe-Center</div>
-        <div class="pl-bottom"><a href="#" class="btn btn-line btn-block">Kostenlos registrieren</a></div>
+        <div class="pl-bottom"><a href="anmelden.html?modus=registrieren" class="btn btn-line btn-block" data-auth="open">Kostenlos registrieren</a></div>
       </div>
 
       <div class="plan featured">
@@ -656,7 +656,7 @@
         <div data-l="Versionsverlauf">1 Jahr</div>
         <div data-l="Verwaltung" class="no">—</div>
         <div data-l="Support">E-Mail, 24 h</div>
-        <div class="pl-bottom"><a href="#" class="btn btn-ink btn-block">30 Tage gratis testen</a></div>
+        <div class="pl-bottom"><a href="anmelden.html?modus=registrieren" class="btn btn-ink btn-block" data-auth="open">30 Tage gratis testen</a></div>
       </div>
 
       <div class="plan">
@@ -718,7 +718,7 @@
   <div class="wrap">
     <h2>Fang heute an.<br><em>Es kostet nichts.</em></h2>
     <div class="closer-row">
-      <a href="#preise" class="btn btn-ink btn-lg">Open360 öffnen</a>
+      <a href="anmelden.html?modus=registrieren" class="btn btn-ink btn-lg" data-auth="open">Open360 öffnen</a>
       <form class="notify" id="notify" novalidate>
         <label for="mail">Oder lass dich über Neuigkeiten informieren</label>
         <div class="notify-field">
@@ -763,5 +763,6 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script type="module" src="js/session.js"></script>
 </body>
 </html>

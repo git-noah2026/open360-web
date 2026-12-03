@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anmelden – Open360</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f2ec">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=newsreader:400,400i,500|schibsted-grotesk:400,500,600,700|jetbrains-mono:400,500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/konto.css">
+</head>
+<body class="auth-page">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3.6" stroke-dasharray="55.1 14" stroke-dashoffset="-67.5"/><circle cx="23.8" cy="8.2" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="g-scribe" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M7 8h10M7 12h10M7 16h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="g-grid" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 6.5v11M6.5 12h11" stroke="#fff" stroke-width="1.8"/></symbol>
+  <symbol id="g-stage" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/><rect x="5.5" y="6.5" width="13" height="8.5" rx="1.2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 15v3M9 18h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="g-folio" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M8.5 5.5h7a1 1 0 0 1 1 1v12l-4.5-3-4.5 3v-12a1 1 0 0 1 1-1z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="g-orbit" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="#fff"/><ellipse cx="12" cy="12" rx="7" ry="3.6" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(-25 12 12)"/></symbol>
+  <symbol id="g-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2-1.9 3.2-4.7 3.2-8.2z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.4-.4-2s.1-1.4.4-2V7.1H2A11 11 0 0 0 1 12c0 1.8.4 3.4 1.2 4.9L5.7 14z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2 7.1L5.7 10C6.6 7.3 9.1 5.4 12 5.4z"/></symbol>
+</svg>
+
+<main class="auth">
+  <section class="auth-form-side">
+    <a href="index.html" class="wordmark"><svg class="logo"><use href="#logo"/></svg><span>Open360</span></a>
+
+    <div class="auth-box">
+      <h1 class="auth-title" id="authTitle">Willkommen<br><em>zurück.</em></h1>
+
+      <div class="seg" role="tablist" aria-label="Anmelden oder registrieren">
+        <button role="tab" data-mode="login" aria-selected="true" class="on">Anmelden</button>
+        <button role="tab" data-mode="register" aria-selected="false">Konto erstellen</button>
+      </div>
+
+      <p class="auth-notice" id="setupNotice" hidden>Die Anmeldung wird gerade eingerichtet und ist in Kürze verfügbar.</p>
+
+      <button type="button" class="btn-google" id="google"><svg><use href="#g-google"/></svg>Mit Google fortfahren</button>
+      <p class="or"><span>oder mit E-Mail</span></p>
+
+      <form id="authForm" novalidate>
+        <label class="field" data-only="register">
+          <span>Name</span>
+          <input name="name" type="text" autocomplete="name" placeholder="Vor- und Nachname">
+        </label>
+        <label class="field">
+          <span>E-Mail-Adresse</span>
+          <input name="email" type="email" autocomplete="email" placeholder="name@beispiel.at" required>
+        </label>
+        <label class="field">
+          <span>Passwort <button type="button" class="link-btn" id="forgot" data-only="login">Vergessen?</button></span>
+          <input name="password" type="password" autocomplete="current-password" placeholder="Mindestens 8 Zeichen" required minlength="8">
+          <button type="button" class="peek" id="peek" aria-label="Passwort anzeigen">Zeigen</button>
+        </label>
+        <p class="hint" data-only="register">Mit der Registrierung akzeptierst du die <a href="#">Nutzungsbedingungen</a> und die <a href="#">Datenschutzerklärung</a>.</p>
+        <p class="form-msg" id="formMsg" role="alert" aria-live="assertive"></p>
+        <button type="submit" class="btn btn-ink btn-block" id="submit">Anmelden</button>
+      </form>
+    </div>
+
+    <p class="auth-foot"><a href="index.html">← Zurück zur Startseite</a></p>
+  </section>
+
+  <aside class="auth-art" aria-hidden="true">
+    <div class="art-inner">
+      <p class="label"><span>Ein Konto</span><span>Fünf Programme</span></p>
+      <p class="art-quote">Ein Login.<br><em>Alles, was du schreibst, rechnest und sammelst.</em></p>
+      <ul class="art-apps">
+        <li style="--i:0"><svg class="glyph c-scribe"><use href="#g-scribe"/></svg>Scribe<small>Texte</small></li>
+        <li style="--i:1"><svg class="glyph c-grid"><use href="#g-grid"/></svg>Grid<small>Tabellen</small></li>
+        <li style="--i:2"><svg class="glyph c-stage"><use href="#g-stage"/></svg>Stage<small>Präsentationen</small></li>
+        <li style="--i:3"><svg class="glyph c-folio"><use href="#g-folio"/></svg>Folio<small>Notizen</small></li>
+        <li style="--i:4"><svg class="glyph c-orbit"><use href="#g-orbit"/></svg>Orbit<small>Speicher</small></li>
+      </ul>
+      <svg class="art-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="22" stroke-dasharray="420 83"/><circle cx="160" cy="40" r="14" fill="currentColor"/></svg>
+    </div>
+  </aside>
+</main>
+
+<script type="module" src="js/anmelden.js"></script>
+</body>
+</html>
