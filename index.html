@@ -3,202 +3,394 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Open360 – Dein komplettes Büro. Offen.</title>
-  <meta name="description" content="Open360 von Andrerer: Texte, Tabellen, Präsentationen, Notizen und Cloud-Speicher in einer offenen Office-Suite.">
+  <title>Open360 – Das Büro, das dir gehört.</title>
+  <meta name="description" content="Open360 von Andrerer: Schreiben, rechnen, präsentieren, notieren und ablegen. Fünf Programme, die zusammen gedacht sind – offen, schnell und ohne Werbung.">
+  <meta name="theme-color" content="#f4f2ec">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=newsreader:400,400i,500,500i|schibsted-grotesk:400,500,600,700|jetbrains-mono:400,500&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- ============ NAVIGATION ============ -->
-<header class="nav" id="top">
-  <div class="container nav-inner">
-    <a href="#top" class="brand" aria-label="Open360 Startseite">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-        <defs>
-          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#2f6bff"/>
-            <stop offset=".5" stop-color="#7a4dff"/>
-            <stop offset="1" stop-color="#ff7a3d"/>
-          </linearGradient>
-        </defs>
-        <circle cx="32" cy="32" r="22" fill="none" stroke="url(#brandGrad)" stroke-width="9" stroke-dasharray="120 18" stroke-linecap="round" transform="rotate(-60 32 32)"/>
-        <circle cx="32" cy="32" r="6" fill="currentColor"/>
-      </svg>
-      <span>Open<b>360</b></span>
+<!-- Icon-Sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-scribe" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M7 8h10M7 12h10M7 16h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="g-grid" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 6.5v11M6.5 12h11" stroke="#fff" stroke-width="1.8"/></symbol>
+  <symbol id="g-stage" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/><rect x="5.5" y="6.5" width="13" height="8.5" rx="1.2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 15v3M9 18h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="g-folio" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M8.5 5.5h7a1 1 0 0 1 1 1v12l-4.5-3-4.5 3v-12a1 1 0 0 1 1-1z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="g-orbit" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="#fff"/><ellipse cx="12" cy="12" rx="7" ry="3.6" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(-25 12 12)"/></symbol>
+  <symbol id="logo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3.6" stroke-dasharray="55.1 14" stroke-dashoffset="-67.5"/><circle cx="23.8" cy="8.2" r="2.5" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ================= Kopfzeile ================= -->
+<header class="top" id="top">
+  <div class="wrap top-inner">
+    <a href="#top" class="wordmark" aria-label="Open360 – zur Startseite">
+      <svg class="logo"><use href="#logo"/></svg>
+      <span>Open360</span>
     </a>
-
-    <nav class="nav-links" id="navLinks" aria-label="Hauptnavigation">
-      <a href="#apps">Apps</a>
-      <a href="#funktionen">Funktionen</a>
+    <nav class="menu" id="menu" aria-label="Hauptmenü">
+      <a href="#programme">Programme</a>
+      <a href="#haltung">Haltung</a>
+      <a href="#ueberall">Geräte</a>
+      <a href="#schulen">Für Schulen</a>
       <a href="#preise">Preise</a>
-      <a href="#faq">FAQ</a>
-      <a href="#ueber">Über uns</a>
+      <a href="#fragen">Fragen</a>
+      <a href="#" class="menu-only">Anmelden</a>
     </nav>
-
-    <div class="nav-cta">
-      <a href="#preise" class="btn btn-ghost">Anmelden</a>
-      <a href="#preise" class="btn btn-primary">Kostenlos starten</a>
+    <div class="top-actions">
+      <a href="#" class="link-quiet">Anmelden</a>
+      <a href="#preise" class="btn btn-ink btn-sm">Open360 öffnen</a>
     </div>
-
-    <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <span class="progress" aria-hidden="true"></span>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
 
 <main>
 
-<!-- ============ HERO ============ -->
+<!-- ================= Hero ================= -->
 <section class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <span class="eyebrow"><span class="dot"></span> Neu: Gemeinsam in Echtzeit bearbeiten</span>
-      <h1>Dein komplettes Büro.<br><span class="grad-text">Offen. Rundum. 360°.</span></h1>
-      <p class="lead">
-        Texte, Tabellen, Präsentationen, Notizen und Cloud-Speicher – fünf Apps, ein Konto.
-        Open360 läuft im Browser, auf dem Desktop und am Handy und öffnet deine bestehenden Office-Dateien.
+  <div class="wrap">
+    <p class="label fade-in" style="--d:.05s"><span>Open360</span><span>Office-Suite</span><span>Ausgabe 2026</span></p>
+    <h1 class="hero-title">Das Büro,<br><em>das dir gehört.</em></h1>
+    <div class="hero-row">
+      <p class="hero-lede fade-in" style="--d:.75s">
+        Schreiben, rechnen, präsentieren, notieren, ablegen. Fünf Programme, die von Anfang an
+        zusammen gedacht wurden&nbsp;– im Browser, am Desktop und am Handy. Und sie öffnen alles,
+        was du schon hast.
       </p>
-      <div class="hero-actions">
-        <a href="#preise" class="btn btn-primary btn-lg">Kostenlos starten</a>
-        <a href="#apps" class="btn btn-outline btn-lg">Apps entdecken</a>
+      <div class="hero-cta fade-in" style="--d:.9s">
+        <a href="#preise" class="btn btn-ink">Open360 öffnen</a>
+        <a href="#programme" class="btn btn-line">Programme ansehen</a>
+        <p class="fine">Kostenlos. Ohne Kreditkarte, ohne Werbung.</p>
       </div>
-      <ul class="hero-points">
-        <li>Kostenloser Basis-Tarif</li>
-        <li>Kompatibel mit .docx, .xlsx, .pptx</li>
-        <li>Keine Werbung</li>
-      </ul>
     </div>
+  </div>
 
-    <!-- App-Vorschau (interaktiv) -->
-    <div class="hero-visual">
-      <div class="window" id="demoWindow" data-app="scribe">
-        <div class="window-bar">
-          <span class="wdot"></span><span class="wdot"></span><span class="wdot"></span>
-          <span class="window-title" id="demoTitle">Scribe — Schülerzeitung_Ausgabe12.docx</span>
+  <!-- Großes Produktbild: Scribe -->
+  <div class="wrap wrap-wide">
+    <figure class="app hero-app" role="img" aria-label="Open360 Scribe mit einem gemeinsam bearbeiteten Projektbericht">
+      <div class="app-bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <svg class="glyph c-scribe"><use href="#g-scribe"/></svg>
+        <span class="crumbs">Orbit <b>/</b> Schule <b>/</b> 4BK <b>/</b> <strong>Projektbericht_Schulkantine.docx</strong></span>
+        <span class="saved">Gespeichert</span>
+        <span class="faces"><i class="f1">LM</i><i class="f2">JK</i><i class="f3">+2</i></span>
+        <span class="share">Teilen</span>
+      </div>
+      <div class="ribbon-tabs">
+        <span class="on">Start</span><span>Einfügen</span><span>Layout</span><span>Verweise</span><span>Überprüfen</span><span>Ansicht</span>
+        <span class="cmdk">Befehle <kbd>Strg</kbd><kbd>K</kbd></span>
+      </div>
+      <div class="ribbon">
+        <span class="rb-select">Überschrift 2 <i>▾</i></span>
+        <span class="rb-select">Newsreader <i>▾</i></span>
+        <span class="rb-select sm">12 <i>▾</i></span>
+        <span class="rb-sep"></span>
+        <span class="rb-btn"><b>F</b></span><span class="rb-btn"><i>K</i></span><span class="rb-btn"><u>U</u></span><span class="rb-btn"><s>S</s></span>
+        <span class="rb-sep"></span>
+        <span class="rb-btn on"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h8M2 12h12" /></svg></span>
+        <span class="rb-btn"><svg viewBox="0 0 16 16"><path d="M2 4h12M4 8h8M2 12h12" /></svg></span>
+        <span class="rb-btn"><svg viewBox="0 0 16 16"><path d="M5 4h9M5 8h9M5 12h9M2 4h.5M2 8h.5M2 12h.5" /></svg></span>
+        <span class="rb-sep"></span>
+        <span class="rb-btn wide"><svg viewBox="0 0 16 16"><path d="M3 3h10v7H8l-3 3v-3H3z" /></svg> Kommentar</span>
+        <span class="rb-btn wide"><svg viewBox="0 0 16 16"><path d="M3 13l2.5-.5L13 5l-2-2-7.5 7.5z" /></svg> Änderungen verfolgen</span>
+      </div>
+
+      <div class="doc-body">
+        <aside class="outline">
+          <p class="pane-h">Gliederung</p>
+          <ol>
+            <li>Ausgangslage</li>
+            <li>Methode</li>
+            <li class="on">Ergebnisse der Umfrage</li>
+            <li>Maßnahmen</li>
+            <li>Kosten &amp; Zeitplan</li>
+            <li>Fazit</li>
+          </ol>
+          <p class="pane-h">Verknüpft</p>
+          <p class="linked"><svg class="glyph sm c-grid"><use href="#g-grid"/></svg> Kantine_Umfrage.xlsx</p>
+          <p class="linked"><svg class="glyph sm c-stage"><use href="#g-stage"/></svg> Präsentation_Elternabend</p>
+        </aside>
+
+        <div class="desk">
+          <article class="paper">
+            <p class="running">4BK · Projektbericht Schulkantine <span>Seite 3</span></p>
+            <h3>3&ensp;Ergebnisse der Umfrage</h3>
+            <p>
+              Von 412 befragten Schülerinnen und Schülern essen 61&nbsp;% mindestens dreimal pro
+              Woche in der Kantine. Am häufigsten gewünscht wurden mehr vegetarische Gerichte
+              (48&nbsp;%) sowie <mark>kürzere Wartezeiten in der großen Pause</mark>.
+            </p>
+            <figure class="embed">
+              <figcaption>
+                <span>Tabelle 2&ensp;Wünsche an die Kantine</span>
+                <span class="live"><svg class="glyph xs c-grid"><use href="#g-grid"/></svg> Live aus Grid</span>
+              </figcaption>
+              <table>
+                <tr><td>Mehr vegetarische Gerichte</td><td><span class="bar" style="--w:48%"></span></td><td>48&nbsp;%</td></tr>
+                <tr><td>Kürzere Wartezeiten</td><td><span class="bar" style="--w:41%"></span></td><td>41&nbsp;%</td></tr>
+                <tr><td>Vorbestellung per App</td><td><span class="bar" style="--w:33%"></span></td><td>33&nbsp;%</td></tr>
+                <tr><td>Regionale Zutaten</td><td><span class="bar" style="--w:27%"></span></td><td>27&nbsp;%</td></tr>
+              </table>
+            </figure>
+            <p>
+              <span id="typed-pre">Besonders auffällig ist, dass</span><span id="typed"></span><span class="caret" data-name="Jonas K."></span>
+            </p>
+            <p class="ghost-line"></p>
+          </article>
         </div>
-        <div class="window-body">
-          <aside class="rail" role="tablist" aria-label="App-Vorschau">
-            <button class="rail-btn active" data-target="scribe" role="tab" aria-selected="true" title="Scribe"><span class="app-icon i-scribe">S</span></button>
-            <button class="rail-btn" data-target="grid" role="tab" aria-selected="false" title="Grid"><span class="app-icon i-grid">G</span></button>
-            <button class="rail-btn" data-target="stage" role="tab" aria-selected="false" title="Stage"><span class="app-icon i-stage">St</span></button>
-            <button class="rail-btn" data-target="folio" role="tab" aria-selected="false" title="Folio"><span class="app-icon i-folio">F</span></button>
-            <button class="rail-btn" data-target="orbit" role="tab" aria-selected="false" title="Orbit"><span class="app-icon i-orbit">O</span></button>
-          </aside>
 
-          <div class="screens">
-            <!-- Scribe -->
-            <div class="screen active" data-screen="scribe">
-              <div class="toolbar">
-                <span class="tb b">B</span><span class="tb i">I</span><span class="tb u">U</span>
-                <span class="tb-sep"></span>
-                <span class="tb-pill">Überschrift 1</span>
-                <span class="tb-pill muted">Inter · 12</span>
-                <span class="avatars"><i style="--c:#ff7a3d">L</i><i style="--c:#20b26b">M</i></span>
+        <aside class="comments">
+          <div class="comment">
+            <p class="c-head"><i class="f1">LM</i><b>Lena Maier</b><span>vor 5 Min.</span></p>
+            <p>Können wir die Wartezeit in Minuten angeben? Das wirkt stärker als Prozent.</p>
+            <p class="c-reply"><i class="f2">JK</i>Mach ich – die Zahlen kommen direkt aus Grid.</p>
+          </div>
+          <div class="comment suggestion">
+            <p class="c-head"><i class="f3">AS</i><b>Anna S.</b><span>Vorschlag</span></p>
+            <p><del>sehr viele</del> <ins>61&nbsp;%</ins></p>
+            <p class="c-actions"><span>Annehmen</span><span>Ablehnen</span></p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="status-bar">
+        <span>Seite 3 von 8</span><span class="wc"><span id="wc">1.284</span> Wörter</span><span>Deutsch (Österreich)</span>
+        <span class="push">3 Personen bearbeiten gerade</span><span>100&nbsp;%</span>
+      </div>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <div class="formats">
+      <span class="formats-h">Öffnet und speichert</span>
+      <div class="ticker" aria-label="Unterstützte Formate: DOCX, XLSX, PPTX, ODT, ODS, ODP, PDF, CSV, Markdown">
+        <div class="ticker-track" aria-hidden="true">
+          <span>DOCX <em>Word</em></span><span>XLSX <em>Excel</em></span><span>PPTX <em>PowerPoint</em></span><span>ODT</span><span>ODS</span><span>ODP</span><span>PDF</span><span>CSV</span><span>Markdown</span><span>RTF</span><span>TXT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Programme ================= -->
+<section class="block" id="programme">
+  <div class="wrap">
+    <header class="block-head">
+      <p class="label"><span>01</span><span>Die Programme</span></p>
+      <h2>Fünf Werkzeuge.<br><em>Ein Gedanke.</em></h2>
+      <p class="block-lede">Jedes Programm macht eine Sache richtig gut. Zusammen teilen sie Dateien, Kommentare und Verknüpfungen&nbsp;– eine Zahl, die du in Grid änderst, stimmt auch im Bericht und auf der Folie.</p>
+    </header>
+
+    <div class="showcase">
+      <ol class="app-tabs" role="tablist" aria-label="Programme">
+        <li>
+          <button class="app-tab on" role="tab" aria-selected="true" aria-controls="p-scribe" id="t-scribe" data-app="scribe">
+            <span class="num">01</span>
+            <svg class="glyph c-scribe"><use href="#g-scribe"/></svg>
+            <span class="t-name">Scribe <small>Texte &amp; Dokumente</small></span>
+            <span class="t-desc">Berichte, Briefe und Hausübungen mit Formatvorlagen, Kommentaren und Änderungsverfolgung. Tabellen aus Grid bleiben live verknüpft.</span>
+            <span class="t-progress"><i></i></span>
+          </button>
+        </li>
+        <li>
+          <button class="app-tab" role="tab" aria-selected="false" aria-controls="p-grid" id="t-grid" data-app="grid">
+            <span class="num">02</span>
+            <svg class="glyph c-grid"><use href="#g-grid"/></svg>
+            <span class="t-name">Grid <small>Tabellen &amp; Daten</small></span>
+            <span class="t-desc">Über 400 Funktionen mit deutschen Namen, Pivot-Tabellen und Diagramme, die sich beim Tippen aktualisieren.</span>
+            <span class="t-progress"><i></i></span>
+          </button>
+        </li>
+        <li>
+          <button class="app-tab" role="tab" aria-selected="false" aria-controls="p-stage" id="t-stage" data-app="stage">
+            <span class="num">03</span>
+            <svg class="glyph c-stage"><use href="#g-stage"/></svg>
+            <span class="t-name">Stage <small>Präsentationen</small></span>
+            <span class="t-desc">Ruhige, klare Folien statt Effektfeuerwerk. Mit Referentenansicht, Timer und dem Handy als Fernbedienung.</span>
+            <span class="t-progress"><i></i></span>
+          </button>
+        </li>
+        <li>
+          <button class="app-tab" role="tab" aria-selected="false" aria-controls="p-folio" id="t-folio" data-app="folio">
+            <span class="num">04</span>
+            <svg class="glyph c-folio"><use href="#g-folio"/></svg>
+            <span class="t-name">Folio <small>Notizbuch</small></span>
+            <span class="t-desc">Tippen, zeichnen, abhaken. Notizbücher mit Abschnitten und Seiten, Stifteingabe und einer Suche, die auch Handschrift findet.</span>
+            <span class="t-progress"><i></i></span>
+          </button>
+        </li>
+        <li>
+          <button class="app-tab" role="tab" aria-selected="false" aria-controls="p-orbit" id="t-orbit" data-app="orbit">
+            <span class="num">05</span>
+            <svg class="glyph c-orbit"><use href="#g-orbit"/></svg>
+            <span class="t-name">Orbit <small>Cloud-Speicher</small></span>
+            <span class="t-desc">Alle Dateien auf allen Geräten. Ordner per Link teilen, Versionen zurückholen, Fotos automatisch sichern.</span>
+            <span class="t-progress"><i></i></span>
+          </button>
+        </li>
+      </ol>
+
+      <div class="panels">
+        <!-- Scribe (kompakt) -->
+        <div class="panel on" id="p-scribe" role="tabpanel" aria-labelledby="t-scribe">
+          <div class="app mini">
+            <div class="app-bar"><span class="lights"><i></i><i></i><i></i></span><svg class="glyph c-scribe"><use href="#g-scribe"/></svg><span class="crumbs"><strong>Bewerbung_Praktikum.docx</strong></span><span class="saved">Gespeichert</span></div>
+            <div class="letter">
+              <div class="letter-paper">
+                <p class="l-sender">Jonas Koller · Hauptplatz 4 · 3830 Waidhofen</p>
+                <p class="l-to">Raiffeisen Regionalbank<br>Personalabteilung<br>Bahnhofstraße 12</p>
+                <p class="l-date">3. Dezember 2026</p>
+                <p class="l-subject">Bewerbung um ein Ferialpraktikum im Sommer 2027</p>
+                <p>Sehr geehrte Frau Hofbauer,</p>
+                <p>im Rahmen meiner Ausbildung an der Handelsakademie interessiere ich mich besonders für das Firmenkundengeschäft. Gerne möchte ich im Juli und August praktische Erfahrung in Ihrem Team sammeln.</p>
+                <p class="l-fade">Durch mein Projekt zur Schulkantine habe ich gelernt, Daten auszuwerten und</p>
               </div>
-              <div class="page">
-                <div class="doc-h">Neues aus der Schule</div>
-                <div class="line w90"></div>
-                <div class="line w100"></div>
-                <div class="line w70"></div>
-                <div class="doc-h2">Projektwoche 2026</div>
-                <div class="line w100"></div>
-                <div class="line w85 cursor-line"><span class="caret" style="--c:#ff7a3d"></span></div>
-                <div class="line w60"></div>
-                <div class="doc-img"></div>
-                <div class="line w95"></div>
-                <div class="line w50"></div>
+              <div class="side-card">
+                <p class="pane-h">Vorlage</p>
+                <p class="tpl on">Bewerbung · Klassisch</p>
+                <p class="tpl">Bewerbung · Modern</p>
+                <p class="tpl">Lebenslauf · Zweispaltig</p>
+                <p class="pane-h">Prüfung</p>
+                <p class="check ok">Rechtschreibung: keine Fehler</p>
+                <p class="check">Lesezeit: 1 Min. 20 Sek.</p>
               </div>
             </div>
+          </div>
+        </div>
 
-            <!-- Grid -->
-            <div class="screen" data-screen="grid">
-              <div class="toolbar">
-                <span class="tb-pill fx">fx</span>
-                <span class="tb-pill formula">=SUMME(B2:B6)</span>
-                <span class="avatars"><i style="--c:#2f6bff">A</i></span>
-              </div>
-              <div class="sheet">
-                <table>
-                  <thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead>
-                  <tbody>
-                    <tr><th>1</th><td class="hd">Monat</td><td class="hd">Umsatz</td><td class="hd">Ziel</td></tr>
-                    <tr><th>2</th><td>Jänner</td><td>4.200 €</td><td>4.000 €</td></tr>
-                    <tr><th>3</th><td>Februar</td><td>3.850 €</td><td>4.000 €</td></tr>
-                    <tr><th>4</th><td>März</td><td>5.120 €</td><td>4.500 €</td></tr>
-                    <tr><th>5</th><td>April</td><td>4.780 €</td><td>4.500 €</td></tr>
-                    <tr><th>6</th><td>Mai</td><td>6.010 €</td><td>5.000 €</td></tr>
-                    <tr><th>7</th><td class="hd">Summe</td><td class="sel">23.960 €</td><td>22.000 €</td></tr>
-                  </tbody>
-                </table>
-                <div class="chart" aria-hidden="true">
-                  <span style="--h:62%"></span><span style="--h:55%"></span><span style="--h:78%"></span><span style="--h:71%"></span><span style="--h:92%"></span>
-                </div>
+        <!-- Grid -->
+        <div class="panel" id="p-grid" role="tabpanel" aria-labelledby="t-grid" hidden>
+          <div class="app mini">
+            <div class="app-bar"><span class="lights"><i></i><i></i><i></i></span><svg class="glyph c-grid"><use href="#g-grid"/></svg><span class="crumbs"><strong>Kantine_Budget_2027.xlsx</strong></span><span class="saved">Gespeichert</span></div>
+            <div class="fx-bar"><span class="ref">E8</span><span class="fx">fx</span><code>=SUMMEWENN(B2:B7;"Bio";E2:E7)</code></div>
+            <div class="sheet-wrap">
+              <table class="sheet">
+                <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+                <tbody>
+                  <tr><th>1</th><td class="h">Artikel</td><td class="h">Kategorie</td><td class="h n">Menge</td><td class="h n">€/Einheit</td><td class="h n">Summe</td></tr>
+                  <tr><th>2</th><td>Vollkornnudeln</td><td><span class="tag bio">Bio</span></td><td class="n">120</td><td class="n">1,89</td><td class="n">226,80</td></tr>
+                  <tr><th>3</th><td>Kartoffeln, regional</td><td><span class="tag">Regional</span></td><td class="n">300</td><td class="n">0,74</td><td class="n">222,00</td></tr>
+                  <tr><th>4</th><td>Hafermilch</td><td><span class="tag bio">Bio</span></td><td class="n">80</td><td class="n">1,49</td><td class="n">119,20</td></tr>
+                  <tr><th>5</th><td>Äpfel, Waldviertel</td><td><span class="tag">Regional</span></td><td class="n">250</td><td class="n">0,95</td><td class="n">237,50</td></tr>
+                  <tr><th>6</th><td>Linsen, rot</td><td><span class="tag bio">Bio</span></td><td class="n">60</td><td class="n">2,30</td><td class="n">138,00</td></tr>
+                  <tr><th>7</th><td>Bergkäse</td><td><span class="tag">Regional</span></td><td class="n">40</td><td class="n">9,80</td><td class="n">392,00</td></tr>
+                  <tr><th>8</th><td class="h">davon Bio</td><td></td><td></td><td></td><td class="n sel">484,00</td></tr>
+                  <tr><th>9</th><td></td><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+              </table>
+              <div class="chart-card">
+                <p class="chart-h">Ausgaben je Woche <span>in €</span></p>
+                <svg viewBox="0 0 220 120" class="chart" aria-hidden="true">
+                  <g class="axis"><path d="M24 10v86h190"/><text x="18" y="14">800</text><text x="18" y="53">400</text><text x="18" y="96">0</text></g>
+                  <g class="gridl"><path d="M24 53h190M24 31h190M24 74h190"/></g>
+                  <g class="bars">
+                    <rect x="34" y="44" width="18" height="52"/><rect x="64" y="38" width="18" height="58"/><rect x="94" y="52" width="18" height="44"/><rect x="124" y="30" width="18" height="66"/><rect x="154" y="35" width="18" height="61"/><rect x="184" y="22" width="18" height="74" class="hi"/>
+                  </g>
+                  <g class="xl"><text x="43" y="110">KW 44</text><text x="73" y="110">45</text><text x="103" y="110">46</text><text x="133" y="110">47</text><text x="163" y="110">48</text><text x="193" y="110">49</text></g>
+                </svg>
               </div>
             </div>
+            <div class="sheet-tabs"><span class="on">Einkauf</span><span>Budget</span><span>Umfrage</span><span>+</span><span class="sum">Summe: 1.335,50 · Mittelwert: 222,58</span></div>
+          </div>
+        </div>
 
-            <!-- Stage -->
-            <div class="screen" data-screen="stage">
-              <div class="toolbar">
-                <span class="tb-pill">▶ Vorführen</span>
-                <span class="tb-pill muted">Übergang: Gleiten</span>
+        <!-- Stage -->
+        <div class="panel" id="p-stage" role="tabpanel" aria-labelledby="t-stage" hidden>
+          <div class="app mini">
+            <div class="app-bar"><span class="lights"><i></i><i></i><i></i></span><svg class="glyph c-stage"><use href="#g-stage"/></svg><span class="crumbs"><strong>Präsentation_Elternabend.pptx</strong></span><span class="play">▶ Vorführen</span></div>
+            <div class="deck">
+              <div class="thumbs">
+                <div class="th"><span class="th-n">5</span><div class="th-s"><b>Ausgangslage</b><i></i><i></i></div></div>
+                <div class="th"><span class="th-n">6</span><div class="th-s"><b>Umfrage</b><i></i><i class="s"></i></div></div>
+                <div class="th on"><span class="th-n">7</span><div class="th-s big"><b>62&nbsp;%</b></div></div>
+                <div class="th"><span class="th-n">8</span><div class="th-s"><b>Kosten</b><i></i><i></i></div></div>
+                <div class="th"><span class="th-n">9</span><div class="th-s"><b>Danke.</b></div></div>
               </div>
-              <div class="stage-layout">
-                <div class="thumbs">
-                  <div class="thumb active"><span></span></div>
-                  <div class="thumb"><span></span></div>
-                  <div class="thumb"><span></span></div>
-                  <div class="thumb"><span></span></div>
-                </div>
+              <div class="slide-col">
                 <div class="slide">
-                  <div class="slide-kicker">Referat · 4B</div>
-                  <div class="slide-title">Erneuerbare Energie</div>
-                  <div class="slide-sub">Wind, Sonne & Wasser in Österreich</div>
-                  <div class="slide-shapes"><i></i><i></i><i></i></div>
+                  <p class="s-kicker">Ergebnis nach drei Monaten</p>
+                  <p class="s-num"><span data-count="62">62</span>&nbsp;%</p>
+                  <p class="s-text">weniger Lebensmittelabfall seit Einführung der Vorbestellung.</p>
+                  <p class="s-foot"><span>Schulkantine · 4BK</span><span>Quelle: Wiegeprotokoll Sept.–Nov.</span><span>7 / 9</span></p>
+                </div>
+                <div class="notes">
+                  <p class="pane-h">Notizen für dich <span class="timer">04:12</span></p>
+                  <p>Kurz Pause machen. Dann erwähnen, dass die Waage von der Gemeinde geliehen ist → weiter zu den Kosten.</p>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
 
-            <!-- Folio -->
-            <div class="screen" data-screen="folio">
-              <div class="folio-layout">
-                <div class="sections">
-                  <div class="sec" style="--c:#7a4dff">Mathematik</div>
-                  <div class="sec active" style="--c:#20b26b">Biologie</div>
-                  <div class="sec" style="--c:#ff7a3d">Geschichte</div>
-                  <div class="sec" style="--c:#2f6bff">Ideen</div>
-                </div>
-                <div class="note">
-                  <div class="note-title">Die Zelle</div>
-                  <div class="note-date">Donnerstag, 3. Dezember</div>
-                  <ul class="checklist">
-                    <li class="done">Zellkern & DNA</li>
-                    <li class="done">Mitochondrien</li>
-                    <li>Zellmembran zusammenfassen</li>
-                  </ul>
-                  <div class="sketch" aria-hidden="true">
-                    <svg viewBox="0 0 200 90"><ellipse cx="100" cy="45" rx="86" ry="38" fill="none" stroke="#20b26b" stroke-width="3" stroke-dasharray="4 3"/><circle cx="100" cy="45" r="16" fill="#20b26b" opacity=".25"/><circle cx="100" cy="45" r="7" fill="#20b26b"/><ellipse cx="55" cy="38" rx="14" ry="7" fill="#ff7a3d" opacity=".6"/><ellipse cx="148" cy="55" rx="12" ry="6" fill="#ff7a3d" opacity=".6"/></svg>
-                  </div>
-                </div>
+        <!-- Folio -->
+        <div class="panel" id="p-folio" role="tabpanel" aria-labelledby="t-folio" hidden>
+          <div class="app mini">
+            <div class="app-bar"><span class="lights"><i></i><i></i><i></i></span><svg class="glyph c-folio"><use href="#g-folio"/></svg><span class="crumbs">Schule <b>/</b> <strong>Rechnungswesen</strong></span><span class="saved">Synchronisiert</span></div>
+            <div class="nb">
+              <div class="nb-sections">
+                <p class="pane-h">Abschnitte</p>
+                <p class="sec" style="--c:#2f54d9">Mathematik</p>
+                <p class="sec on" style="--c:#17825a">Rechnungswesen</p>
+                <p class="sec" style="--c:#d9532b">Englisch</p>
+                <p class="sec" style="--c:#6c4bd1">Ideen</p>
+              </div>
+              <div class="nb-pages">
+                <p class="pane-h">Seiten</p>
+                <p class="pg">Kostenrechnung<small>18. Nov.</small></p>
+                <p class="pg on">Deckungsbeitrag<small>Heute</small></p>
+                <p class="pg">Break-even-Analyse<small>—</small></p>
+              </div>
+              <div class="nb-page">
+                <p class="np-title">Deckungsbeitrag</p>
+                <p class="np-date">Donnerstag, 3. Dezember 2026 · 10:05</p>
+                <p class="np-formula">DB = Umsatzerlöse − variable Kosten</p>
+                <svg class="ink" viewBox="0 0 300 90" aria-hidden="true">
+                  <path d="M10 60c8-14 14-22 22-22s6 18 14 18 10-24 18-24" />
+                  <path d="M78 58h34M95 42v32" />
+                  <path d="M126 64c4-26 10-30 14-30 6 0 4 14-6 18 12 0 14 12 4 14" />
+                  <path d="M160 52h26M160 60h26" />
+                  <path d="M200 66c2-10 6-24 12-24 8 0 2 22 10 22 6 0 8-10 10-16" />
+                  <path d="M246 70c12-6 30-10 44-8" class="u"/>
+                </svg>
+                <ul class="todo">
+                  <li class="done">Beispiel aus dem Buch S. 112 rechnen</li>
+                  <li class="done">Unterschied zu Gewinn verstehen</li>
+                  <li>Übungsblatt 7 bis Montag</li>
+                </ul>
+                <p class="np-tags"><span>#Schularbeit</span><span>#Kapitel4</span></p>
               </div>
             </div>
+          </div>
+        </div>
 
-            <!-- Orbit -->
-            <div class="screen" data-screen="orbit">
-              <div class="toolbar">
-                <span class="tb-pill">＋ Hochladen</span>
-                <span class="tb-pill muted">Meine Dateien › Schule</span>
-              </div>
-              <div class="files">
-                <div class="file"><span class="app-icon sm i-scribe">S</span><span class="fname">Aufsatz_Deutsch.docx</span><span class="fmeta">vor 2 Min.</span></div>
-                <div class="file"><span class="app-icon sm i-grid">G</span><span class="fname">Klassenkassa.xlsx</span><span class="fmeta">geteilt</span></div>
-                <div class="file"><span class="app-icon sm i-stage">St</span><span class="fname">Referat_Energie.pptx</span><span class="fmeta">gestern</span></div>
-                <div class="file"><span class="app-icon sm i-folio">F</span><span class="fname">Biologie-Notizen</span><span class="fmeta">Mo.</span></div>
-                <div class="file"><span class="app-icon sm i-orbit">O</span><span class="fname">Fotos Skikurs</span><span class="fmeta">148 Dateien</span></div>
-                <div class="quota"><div class="quota-bar"><span style="width:34%"></span></div><span>5,1 GB von 15 GB belegt</span></div>
+        <!-- Orbit -->
+        <div class="panel" id="p-orbit" role="tabpanel" aria-labelledby="t-orbit" hidden>
+          <div class="app mini">
+            <div class="app-bar"><span class="lights"><i></i><i></i><i></i></span><svg class="glyph c-orbit"><use href="#g-orbit"/></svg><span class="crumbs">Meine Dateien <b>/</b> Schule <b>/</b> <strong>4BK</strong></span><span class="share">Hochladen</span></div>
+            <div class="drive">
+              <table class="files">
+                <thead><tr><th>Name</th><th>Geändert</th><th class="n">Größe</th><th>Freigabe</th></tr></thead>
+                <tbody>
+                  <tr class="on"><td><svg class="glyph sm c-scribe"><use href="#g-scribe"/></svg>Projektbericht_Schulkantine.docx</td><td>vor 4 Min. · Jonas</td><td class="n">284 KB</td><td><span class="faces sm"><i class="f1">LM</i><i class="f2">JK</i></span></td></tr>
+                  <tr><td><svg class="glyph sm c-grid"><use href="#g-grid"/></svg>Kantine_Budget_2027.xlsx</td><td>heute, 09:12</td><td class="n">96 KB</td><td><span class="faces sm"><i class="f2">JK</i></span></td></tr>
+                  <tr><td><svg class="glyph sm c-stage"><use href="#g-stage"/></svg>Präsentation_Elternabend.pptx</td><td>gestern</td><td class="n">4,2 MB</td><td><span class="pill">Link</span></td></tr>
+                  <tr><td><svg class="glyph sm c-folio"><use href="#g-folio"/></svg>Rechnungswesen</td><td>heute, 10:05</td><td class="n">—</td><td><span class="muted">Privat</span></td></tr>
+                  <tr><td><span class="folder"></span>Fotos Projektwoche</td><td>28. Nov.</td><td class="n">1,1 GB</td><td><span class="pill">Klasse</span></td></tr>
+                </tbody>
+              </table>
+              <div class="share-pop">
+                <p class="sp-h">„Projektbericht“ teilen</p>
+                <p class="sp-input">Name oder E-Mail-Adresse</p>
+                <p class="sp-row"><i class="f1">LM</i><span>Lena Maier<small>Bearbeiten</small></span></p>
+                <p class="sp-row"><i class="f2">JK</i><span>Jonas Koller<small>Eigentümer</small></span></p>
+                <p class="sp-link"><span>Alle mit dem Link</span><b>Ansehen ▾</b></p>
               </div>
             </div>
+            <div class="quota"><span><i style="width:34%"></i></span>5,1 GB von 15 GB belegt</div>
           </div>
         </div>
       </div>
@@ -206,329 +398,367 @@
   </div>
 </section>
 
-<!-- ============ APPS ============ -->
-<section class="section" id="apps">
-  <div class="container">
-    <div class="section-head">
-      <span class="kicker">Die Suite</span>
-      <h2>Fünf Apps. Ein Ziel: Arbeit, die sich leicht anfühlt.</h2>
-      <p>Alles, was du für Schule, Studium und Job brauchst – nahtlos verbunden über dein Open360-Konto.</p>
-    </div>
-
-    <div class="app-grid">
-      <article class="app-card" style="--accent:var(--scribe)">
-        <span class="app-icon lg i-scribe">S</span>
-        <h3>Open360 Scribe</h3>
-        <p class="app-tag">Texte & Dokumente</p>
-        <p>Briefe, Aufsätze, Berichte oder die nächste Schülerzeitung. Mit Formatvorlagen, Rechtschreibprüfung, Kommentaren und Änderungsverfolgung.</p>
-        <ul>
-          <li>Öffnet &amp; speichert .docx, .odt und PDF</li>
-          <li>Vorlagen für Lebenslauf, Brief, Protokoll</li>
-          <li>Ablenkungsfreier Schreibmodus</li>
-        </ul>
+<!-- ================= Haltung ================= -->
+<section class="block dark" id="haltung">
+  <div class="wrap">
+    <header class="block-head">
+      <p class="label"><span>02</span><span>Haltung</span></p>
+      <h2>Software, die nichts<br><em>von dir will.</em></h2>
+    </header>
+    <div class="principles">
+      <article>
+        <p class="p-num">I.</p>
+        <h3>Deine Dateien gehören dir.</h3>
+        <p>Keine Werbung, kein Datenhandel, und deine Texte trainieren keine fremden KI-Modelle. Gespeichert wird in Rechenzentren in der EU.</p>
       </article>
-
-      <article class="app-card" style="--accent:var(--grid)">
-        <span class="app-icon lg i-grid">G</span>
-        <h3>Open360 Grid</h3>
-        <p class="app-tag">Tabellen & Daten</p>
-        <p>Von der Klassenkassa bis zur Bilanz: Formeln, Pivot-Tabellen, Diagramme und bedingte Formatierung in einer schnellen Tabellenkalkulation.</p>
-        <ul>
-          <li>Über 400 Funktionen, auf Deutsch</li>
-          <li>Diagramme mit einem Klick</li>
-          <li>Kompatibel mit .xlsx, .ods und .csv</li>
-        </ul>
+      <article>
+        <p class="p-num">II.</p>
+        <h3>Offen statt eingesperrt.</h3>
+        <p>Open360 spricht OpenDocument genauso fließend wie die Formate, die alle anderen verwenden. Du kannst jederzeit gehen – und alles mitnehmen.</p>
       </article>
-
-      <article class="app-card" style="--accent:var(--stage)">
-        <span class="app-icon lg i-stage">St</span>
-        <h3>Open360 Stage</h3>
-        <p class="app-tag">Präsentationen</p>
-        <p>Referate und Pitches, die hängen bleiben. Mit modernen Designs, flüssigen Übergängen und einer Referentenansicht samt Notizen und Timer.</p>
-        <ul>
-          <li>Design-Vorschläge passend zum Inhalt</li>
-          <li>Handy als Fernbedienung</li>
-          <li>Kompatibel mit .pptx und .odp</li>
-        </ul>
-      </article>
-
-      <article class="app-card" style="--accent:var(--folio)">
-        <span class="app-icon lg i-folio">F</span>
-        <h3>Open360 Folio</h3>
-        <p class="app-tag">Digitales Notizbuch</p>
-        <p>Freie Notizen mit Text, Bildern, Skizzen und Checklisten – sortiert in Notizbücher und Abschnitte, so wie du denkst.</p>
-        <ul>
-          <li>Handschrift &amp; Stift-Unterstützung</li>
-          <li>Volltextsuche über alle Notizen</li>
-          <li>Notizbücher mit der Klasse teilen</li>
-        </ul>
-      </article>
-
-      <article class="app-card" style="--accent:var(--orbit)">
-        <span class="app-icon lg i-orbit">O</span>
-        <h3>Open360 Orbit</h3>
-        <p class="app-tag">Cloud-Speicher</p>
-        <p>Deine Dateien immer dabei – synchron auf allen Geräten. Teile Ordner per Link und behalte mit dem Versionsverlauf jede Änderung im Griff.</p>
-        <ul>
-          <li>15 GB gratis Speicher</li>
-          <li>Automatische Foto-Sicherung</li>
-          <li>Versionsverlauf für 30 Tage</li>
-        </ul>
-      </article>
-
-      <article class="app-card app-card-cta">
-        <h3>Alles in einem Konto</h3>
-        <p>Ein Login, eine Oberfläche, ein Speicher. Wechsle zwischen den Apps, ohne den Faden zu verlieren.</p>
-        <a href="#preise" class="btn btn-light">Jetzt loslegen →</a>
+      <article>
+        <p class="p-num">III.</p>
+        <h3>Schnell auf jedem Gerät.</h3>
+        <p>Kein Installer in Gigabyte-Größe, keine Ladebalken. Open360 startet in Sekunden, auch auf dem alten Schullaptop.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ FUNKTIONEN ============ -->
-<section class="section section-alt" id="funktionen">
-  <div class="container">
-    <div class="section-head">
-      <span class="kicker">Warum Open360</span>
-      <h2>Gebaut für die Art, wie wir heute arbeiten.</h2>
+<!-- ================= Überall ================= -->
+<section class="block" id="ueberall">
+  <div class="wrap">
+    <header class="block-head">
+      <p class="label"><span>03</span><span>Überall dabei</span></p>
+      <h2>Am Schreibtisch begonnen.<br><em>Im Bus weitergemacht.</em></h2>
+      <p class="block-lede">Open360 läuft dort, wo du gerade bist. Orbit hält jede Datei auf jedem Gerät auf dem gleichen Stand&nbsp;– auch wenn das WLAN mal wieder streikt.</p>
+    </header>
+
+    <div class="photos">
+      <figure class="photo tall">
+        <img src="https://images.unsplash.com/photo-1758876201935-0d85989a52e2?w=1400&q=75&auto=format&fit=crop" alt="Eine Studentin schreibt am Schreibtisch Notizen neben ihrem Laptop" loading="lazy" data-parallax>
+        <figcaption><b>Für das Studium</b><span>Folio · Scribe</span></figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="https://images.unsplash.com/photo-1556565681-306458ef93cd?w=1100&q=75&auto=format&fit=crop" alt="Mehrere Menschen arbeiten gemeinsam an einem Holztisch mit Laptops" loading="lazy" data-parallax>
+        <figcaption><b>Im Team</b><span>Grid · Stage</span></figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=1100&q=75&auto=format&fit=crop" alt="Eine Person im Strickpullover tippt auf einem Laptop" loading="lazy" data-parallax>
+        <figcaption><b>Zuhause</b><span>Orbit</span></figcaption>
+      </figure>
     </div>
 
-    <div class="feature-grid">
-      <div class="feature">
-        <div class="f-icon">
-          <svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0M3 20c0-3 4-5 9-5s9 2 9 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <div class="devices-scene" id="devices" aria-label="Open360 auf Laptop, Tablet und Handy" role="img">
+      <div class="dev-laptop" data-depth="0.04">
+        <div class="lap-screen">
+          <div class="scr">
+            <div class="scr-bar"><svg class="glyph c-grid"><use href="#g-grid"/></svg><strong>Kantine_Budget_2027.xlsx</strong><span class="muted">· Übersicht</span></div>
+            <div class="lap-grid">
+              <div class="lg-card">
+                <h4>Einnahmen pro Woche</h4>
+                <p class="lg-big"><span data-count="4180" data-format="eur">4.180</span>&nbsp;€<small>+12&nbsp;%</small></p>
+                <svg class="lg-line" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="a" d="M0 70 L40 62 L80 66 L120 48 L160 52 L200 34 L240 38 L300 18 L300 90 L0 90Z"/>
+                  <path class="l" d="M0 70 L40 62 L80 66 L120 48 L160 52 L200 34 L240 38 L300 18"/>
+                </svg>
+              </div>
+              <div class="lg-card lg-rows">
+                <h4>Beliebteste Gerichte</h4>
+                <p>Kaspressknödel <b>312</b></p>
+                <p>Gemüsecurry <b>287</b></p>
+                <p>Schnitzelsemmel <b>264</b></p>
+                <p>Linsensuppe <b>198</b></p>
+              </div>
+              <div class="lg-card lg-span">
+                <h4>Budget</h4><span><i style="--w:68%"></i></span><b>68&nbsp;% verbraucht</b>
+              </div>
+            </div>
+          </div>
         </div>
-        <h3>Echtzeit-Zusammenarbeit</h3>
-        <p>Arbeite mit anderen gleichzeitig am selben Dokument. Du siehst jeden Cursor live und kommentierst direkt im Text.</p>
+        <div class="lap-base"></div>
       </div>
-      <div class="feature">
-        <div class="f-icon">
-          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+
+      <div class="dev-tablet" data-depth="-0.06">
+        <div class="scr">
+          <div class="scr-bar"><svg class="glyph c-folio"><use href="#g-folio"/></svg><strong>Englisch</strong><span class="muted">· Vokabeln</span></div>
+          <div class="tab-note">
+            <h5>Unit 6 – The Economy</h5>
+            <p>supply &amp; demand</p>
+            <p>revenue = Umsatz</p>
+            <svg viewBox="0 0 240 70" aria-hidden="true">
+              <path d="M10 55 C40 10, 70 10, 100 40 S 160 70, 190 20"/>
+              <path d="M10 15 C50 60, 120 62, 190 50"/>
+              <path class="r" d="M96 30 a12 12 0 1 0 1 0"/>
+            </svg>
+          </div>
         </div>
-        <h3>Offene Formate</h3>
-        <p>Keine Abhängigkeit: Open360 liest und schreibt die gängigen Office-Formate genauso wie das freie OpenDocument-Format.</p>
       </div>
-      <div class="feature">
-        <div class="f-icon">
-          <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+
+      <div class="dev-phone" data-depth="-0.1">
+        <div class="scr">
+          <p class="ph-head">Dateien</p>
+          <p class="ph-search">Suchen in Orbit</p>
+          <p class="ph-file"><svg class="glyph c-scribe"><use href="#g-scribe"/></svg><span>Projektbericht<small>vor 4 Min.</small></span></p>
+          <p class="ph-file"><svg class="glyph c-stage"><use href="#g-stage"/></svg><span>Elternabend<small>gestern</small></span></p>
+          <p class="ph-file"><svg class="glyph c-grid"><use href="#g-grid"/></svg><span>Budget 2027<small>heute</small></span></p>
+          <p class="ph-file"><svg class="glyph c-folio"><use href="#g-folio"/></svg><span>Rechnungswesen<small>heute</small></span></p>
+          <p class="ph-sync">Synchronisiere 3 Änderungen …</p>
         </div>
-        <h3>Datenschutz zuerst</h3>
-        <p>Deine Dateien gehören dir. Keine Werbung, kein Verkauf von Daten. Verschlüsselt bei der Übertragung und gespeichert in Europa.</p>
       </div>
-      <div class="feature">
-        <div class="f-icon">
-          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17" y="8" width="5" height="12" rx="1.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 18h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+
+    <p class="platforms"><span>Browser</span><span>Windows</span><span>macOS</span><span>Linux</span><span>Android</span><span>iOS</span></p>
+    <p class="credit">Fotos: Vitaly Gariev, CoWomen, Christin Hume und Quilia auf <a href="https://unsplash.com" rel="noopener">Unsplash</a></p>
+  </div>
+</section>
+
+<!-- ================= Details ================= -->
+<section class="block tint" id="details">
+  <div class="wrap">
+    <header class="block-head split">
+      <p class="label"><span>04</span><span>Im Detail</span></p>
+      <h2>Die kleinen Dinge,<br><em>die man jeden Tag merkt.</em></h2>
+    </header>
+
+    <div class="details">
+      <figure class="detail">
+        <div class="d-visual">
+          <div class="palette" id="palette">
+            <p class="pal-input"><span class="pal-q" id="palQ">inhalts</span><kbd>Esc</kbd></p>
+            <p class="pal-item on"><svg class="glyph xs c-scribe"><use href="#g-scribe"/></svg>Inhaltsverzeichnis einfügen<kbd>Strg</kbd><kbd>Alt</kbd><kbd>I</kbd></p>
+            <p class="pal-item"><svg class="glyph xs c-grid"><use href="#g-grid"/></svg>Inhalt aus Grid verknüpfen</p>
+            <p class="pal-item"><svg class="glyph xs c-folio"><use href="#g-folio"/></svg>Inhalt als Notiz in Folio speichern</p>
+          </div>
         </div>
-        <h3>Überall verfügbar</h3>
-        <p>Im Browser, als App für Windows, macOS und Linux sowie für Android und iOS. Starte am PC, mach am Handy weiter.</p>
-      </div>
-      <div class="feature">
-        <div class="f-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <figcaption><b>Alles per Tastatur.</b> <kbd>Strg</kbd> <kbd>K</kbd> öffnet in jedem Programm die Befehlspalette. Du tippst, was du willst – Open360 findet den Befehl.</figcaption>
+      </figure>
+
+      <figure class="detail">
+        <div class="d-visual">
+          <ol class="history" id="history">
+            <li class="on"><span class="h-time">Heute, 10:42</span><span class="h-who"><i class="f2">JK</i>Tabelle 2 aktualisiert</span></li>
+            <li><span class="h-time">Heute, 09:15</span><span class="h-who"><i class="f4">DU</i>Kapitel 3 geschrieben</span></li>
+            <li><span class="h-time">Gestern, 21:03</span><span class="h-who"><i class="f1">LM</i>4 Kommentare</span></li>
+            <li><span class="h-time">Mo., 14:20</span><span class="h-who"><i class="f4">DU</i>Dokument erstellt</span></li>
+          </ol>
+          <p class="restore">Diese Version wiederherstellen</p>
         </div>
-        <h3>Offline-Modus</h3>
-        <p>Kein WLAN im Zug? Kein Problem. Arbeite offline weiter – Open360 synchronisiert automatisch, sobald du wieder online bist.</p>
-      </div>
-      <div class="feature">
-        <div class="f-icon">
-          <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <figcaption><b>Nichts geht verloren.</b> Jede Änderung landet im Versionsverlauf – mit Namen und Uhrzeit. Ein Klick, und die Fassung von gestern Abend ist zurück.</figcaption>
+      </figure>
+
+      <figure class="detail">
+        <div class="d-visual">
+          <ul class="devices" id="syncList">
+            <li><span class="dev">Laptop</span><span class="st ok">Synchronisiert</span></li>
+            <li><span class="dev">Handy</span><span class="st wait">Offline · 3 Änderungen warten</span></li>
+            <li><span class="dev">Schul-PC</span><span class="st ok">Synchronisiert</span></li>
+            <li><span class="dev">Tablet</span><span class="st ok">Synchronisiert</span></li>
+          </ul>
         </div>
-        <h3>Schnell &amp; leicht</h3>
-        <p>Startet in Sekunden, auch auf älteren Laptops. Keine riesige Installation, keine ständigen Pop-ups.</p>
-      </div>
+        <figcaption><b>Funktioniert auch im Zug.</b> Ohne Netz arbeitest du einfach weiter. Sobald du wieder online bist, gleicht Orbit alles im Hintergrund ab.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ============ ZAHLEN ============ -->
-<section class="stats">
-  <div class="container stats-inner">
-    <div class="stat"><b>5</b><span>Apps in einer Suite</span></div>
-    <div class="stat"><b>15 GB</b><span>Gratis Cloud-Speicher</span></div>
-    <div class="stat"><b>0 €</b><span>für den Basis-Tarif</span></div>
-    <div class="stat"><b>360°</b><span>Browser, Desktop &amp; Mobil</span></div>
-  </div>
-</section>
-
-<!-- ============ PREISE ============ -->
-<section class="section" id="preise">
-  <div class="container">
-    <div class="section-head">
-      <span class="kicker">Preise</span>
-      <h2>Fair, transparent und für alle leistbar.</h2>
-      <div class="billing-toggle" role="group" aria-label="Abrechnung">
-        <button class="bt active" data-billing="monthly">Monatlich</button>
-        <button class="bt" data-billing="yearly">Jährlich <em>−20 %</em></button>
-      </div>
+<!-- ================= Schulen ================= -->
+<section class="block" id="schulen">
+  <div class="wrap school">
+    <div class="school-copy">
+      <p class="label"><span>05</span><span>Für Schulen</span></p>
+      <h2>Für die ganze Klasse.<br><em>Ohne IT-Abteilung.</em></h2>
+      <p class="block-lede">Lehrkräfte legen Klassen in wenigen Minuten an, teilen Unterlagen und sammeln Abgaben direkt in Orbit ein. Schülerinnen und Schüler brauchen nur einen Browser.</p>
+      <ul class="ticks">
+        <li>Klassen und Gruppen per Liste importieren</li>
+        <li>Abgaben mit Frist, Kommentar und Rückgabe</li>
+        <li>Für öffentliche Schulen kostenlos – auf Anfrage</li>
+      </ul>
+      <a href="#kontakt" class="btn btn-ink">Schule anfragen</a>
     </div>
 
-    <div class="price-grid">
-      <div class="price-card">
-        <h3>Free</h3>
-        <p class="price-desc">Für den Einstieg</p>
-        <div class="price"><span class="amount">0 €</span><span class="per">/ Monat</span></div>
-        <ul>
-          <li>Alle 5 Apps im Browser</li>
-          <li>15 GB Orbit-Speicher</li>
-          <li>Teilen &amp; Zusammenarbeiten</li>
-          <li>Office-Dateien öffnen &amp; speichern</li>
-        </ul>
-        <a href="#" class="btn btn-outline btn-block">Kostenlos registrieren</a>
+    <div class="school-visual">
+      <figure class="photo">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&q=75&auto=format&fit=crop" alt="Eine Lehrkraft unterrichtet eine Klasse, die Schülerinnen und Schüler sitzen an Tischen" loading="lazy" data-parallax>
+      </figure>
+    <div class="assignment" aria-hidden="true">
+      <div class="as-head">
+        <p class="as-kicker"><svg class="glyph xs c-orbit"><use href="#g-orbit"/></svg> Abgabe · 4BK · Deutsch</p>
+        <p class="as-title">Projektbericht Schulkantine</p>
+        <p class="as-meta">Fällig Fr., 12. Dezember, 23:59</p>
       </div>
-
-      <div class="price-card featured">
-        <span class="badge">Beliebt</span>
-        <h3>Plus</h3>
-        <p class="price-desc">Für Power-User</p>
-        <div class="price"><span class="amount" data-monthly="4,99 €" data-yearly="3,99 €">4,99 €</span><span class="per">/ Monat</span></div>
-        <ul>
-          <li>Alles aus Free</li>
-          <li>Desktop- &amp; Mobile-Apps mit Offline-Modus</li>
-          <li>200 GB Orbit-Speicher</li>
-          <li>Versionsverlauf für 1 Jahr</li>
-          <li>Premium-Vorlagen &amp; Designs</li>
-        </ul>
-        <a href="#" class="btn btn-primary btn-block">Plus testen – 30 Tage gratis</a>
-      </div>
-
-      <div class="price-card">
-        <h3>Schule &amp; Team</h3>
-        <p class="price-desc">Für Klassen, Vereine und Firmen</p>
-        <div class="price"><span class="amount" data-monthly="2,49 €" data-yearly="1,99 €">2,49 €</span><span class="per">/ Person &amp; Monat</span></div>
-        <ul>
-          <li>Alles aus Plus</li>
-          <li>1 TB Speicher pro Person</li>
-          <li>Admin-Bereich &amp; Benutzerverwaltung</li>
-          <li>Geteilte Team-Laufwerke</li>
-          <li>Für Schulen kostenlos auf Anfrage</li>
-        </ul>
-        <a href="#kontakt" class="btn btn-outline btn-block">Kontakt aufnehmen</a>
-      </div>
+      <div class="as-progress"><span style="width:75%"></span></div>
+      <p class="as-count"><b data-count="18">18</b> von 24 abgegeben</p>
+      <ul class="as-list">
+        <li><i class="f1">LM</i>Lena Maier<span class="st ok">Abgegeben</span></li>
+        <li><i class="f2">JK</i>Jonas Koller<span class="st ok">Abgegeben</span></li>
+        <li><i class="f3">AS</i>Anna Steiner<span class="st wait">Entwurf</span></li>
+        <li><i class="f5">MB</i>Marko Bauer<span class="st">Offen</span></li>
+      </ul>
+    </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="section section-alt" id="faq">
-  <div class="container narrow">
-    <div class="section-head">
-      <span class="kicker">FAQ</span>
-      <h2>Häufige Fragen</h2>
-    </div>
+<!-- ================= Preise ================= -->
+<section class="block tint" id="preise">
+  <div class="wrap">
+    <header class="block-head row">
+      <div>
+        <p class="label"><span>06</span><span>Preise</span></p>
+        <h2>Gratis, wenn es reicht.<br><em>Fair, wenn nicht.</em></h2>
+      </div>
+      <div class="billing" role="group" aria-label="Abrechnungszeitraum">
+        <button class="on" data-billing="monthly" aria-pressed="true">Monatlich</button>
+        <button data-billing="yearly" aria-pressed="false">Jährlich <span>2 Monate gratis</span></button>
+      </div>
+    </header>
 
+    <div class="plans">
+      <div class="plan-labels" aria-hidden="true">
+        <div class="pl-top"></div>
+        <div>Alle fünf Programme im Browser</div>
+        <div>Desktop- &amp; Handy-Apps</div>
+        <div>Offline arbeiten</div>
+        <div>Speicher in Orbit</div>
+        <div>Versionsverlauf</div>
+        <div>Verwaltung &amp; Team-Ordner</div>
+        <div>Support</div>
+        <div class="pl-bottom"></div>
+      </div>
+
+      <div class="plan">
+        <div class="pl-top">
+          <h3>Free</h3>
+          <p class="pl-for">Für alle, die einfach loslegen wollen.</p>
+          <p class="pl-price"><span class="amt">0&nbsp;€</span><span class="per">für immer</span></p>
+        </div>
+        <div data-l="Programme im Browser">✓</div>
+        <div data-l="Desktop- &amp; Handy-Apps" class="no">—</div>
+        <div data-l="Offline arbeiten" class="no">—</div>
+        <div data-l="Speicher">15 GB</div>
+        <div data-l="Versionsverlauf">30 Tage</div>
+        <div data-l="Verwaltung" class="no">—</div>
+        <div data-l="Support">Hilfe-Center</div>
+        <div class="pl-bottom"><a href="#" class="btn btn-line btn-block">Kostenlos registrieren</a></div>
+      </div>
+
+      <div class="plan featured">
+        <div class="pl-top">
+          <h3>Plus <span class="rec">Empfohlen</span></h3>
+          <p class="pl-for">Für Studium, Selbstständigkeit und alles dazwischen.</p>
+          <p class="pl-price"><span class="amt" data-monthly="4,99&nbsp;€" data-yearly="49,90&nbsp;€">4,99&nbsp;€</span><span class="per" data-monthly="pro Monat" data-yearly="pro Jahr">pro Monat</span></p>
+        </div>
+        <div data-l="Programme im Browser">✓</div>
+        <div data-l="Desktop- &amp; Handy-Apps">✓</div>
+        <div data-l="Offline arbeiten">✓</div>
+        <div data-l="Speicher">200 GB</div>
+        <div data-l="Versionsverlauf">1 Jahr</div>
+        <div data-l="Verwaltung" class="no">—</div>
+        <div data-l="Support">E-Mail, 24 h</div>
+        <div class="pl-bottom"><a href="#" class="btn btn-ink btn-block">30 Tage gratis testen</a></div>
+      </div>
+
+      <div class="plan">
+        <div class="pl-top">
+          <h3>Team</h3>
+          <p class="pl-for">Für Vereine, Firmen und Schulen.</p>
+          <p class="pl-price"><span class="amt" data-monthly="2,49&nbsp;€" data-yearly="24,90&nbsp;€">2,49&nbsp;€</span><span class="per" data-monthly="pro Person &amp; Monat" data-yearly="pro Person &amp; Jahr">pro Person &amp; Monat</span></p>
+        </div>
+        <div data-l="Programme im Browser">✓</div>
+        <div data-l="Desktop- &amp; Handy-Apps">✓</div>
+        <div data-l="Offline arbeiten">✓</div>
+        <div data-l="Speicher">1 TB pro Person</div>
+        <div data-l="Versionsverlauf">1 Jahr</div>
+        <div data-l="Verwaltung">✓</div>
+        <div data-l="Support">Persönlich</div>
+        <div class="pl-bottom"><a href="#kontakt" class="btn btn-line btn-block">Angebot anfragen</a></div>
+      </div>
+    </div>
+    <p class="fine center">Alle Preise inkl. 20&nbsp;% USt. Monatlich kündbar. Deine Dateien bleiben auch nach der Kündigung erhalten.</p>
+  </div>
+</section>
+
+<!-- ================= Fragen ================= -->
+<section class="block" id="fragen">
+  <div class="wrap faq-wrap">
+    <header class="faq-head">
+      <p class="label"><span>07</span><span>Fragen</span></p>
+      <h2>Gut, dass<br><em>du fragst.</em></h2>
+      <p>Nicht dabei, was du suchst? Schreib uns an <a href="mailto:hallo@andrerer.org">hallo@andrerer.org</a>.</p>
+    </header>
     <div class="faq">
-      <details>
-        <summary>Kann ich meine bestehenden Word-, Excel- und PowerPoint-Dateien öffnen?</summary>
-        <p>Ja. Scribe, Grid und Stage öffnen und speichern .docx-, .xlsx- und .pptx-Dateien. Zusätzlich unterstützt Open360 das offene OpenDocument-Format (.odt, .ods, .odp) sowie den Export als PDF.</p>
+      <details open>
+        <summary>Kann ich meine Word-, Excel- und PowerPoint-Dateien öffnen?</summary>
+        <div class="ans"><p>Ja. Scribe, Grid und Stage öffnen und speichern DOCX, XLSX und PPTX. Dazu kommen die offenen Formate ODT, ODS und ODP sowie Export als PDF. Wenn du eine Datei weitergibst, merkt der Empfänger nicht, womit sie erstellt wurde.</p></div>
       </details>
       <details>
-        <summary>Ist Open360 wirklich kostenlos?</summary>
-        <p>Der Free-Tarif ist dauerhaft kostenlos und enthält alle fünf Apps im Browser sowie 15 GB Speicher. Wer Offline-Modus, Desktop-Apps oder mehr Speicher braucht, kann jederzeit auf Plus wechseln.</p>
+        <summary>Ist Free wirklich kostenlos – oder nur am Anfang?</summary>
+        <div class="ans"><p>Dauerhaft. Free enthält alle fünf Programme im Browser und 15 GB Speicher. Open360 finanziert sich über Plus und Team, nicht über Werbung oder Daten.</p></div>
       </details>
       <details>
-        <summary>Wo werden meine Daten gespeichert?</summary>
-        <p>Auf Servern in der Europäischen Union. Wir verkaufen keine Daten und zeigen keine Werbung – Open360 finanziert sich ausschließlich über die bezahlten Tarife.</p>
-      </details>
-      <details>
-        <summary>Gibt es ein Angebot für Schulen?</summary>
-        <p>Ja! Schulen können den Tarif „Schule &amp; Team“ auf Anfrage kostenlos nutzen – inklusive Admin-Bereich für die Verwaltung von Klassen und Lehrkräften.</p>
+        <summary>Wo liegen meine Daten?</summary>
+        <div class="ans"><p>In Rechenzentren in der Europäischen Union. Die Übertragung ist verschlüsselt, und wir geben deine Inhalte nicht an Dritte weiter.</p></div>
       </details>
       <details>
         <summary>Auf welchen Geräten läuft Open360?</summary>
-        <p>In jedem modernen Browser sowie als App für Windows, macOS, Linux, Android und iOS. Deine Dateien werden über Orbit automatisch zwischen allen Geräten synchronisiert.</p>
+        <div class="ans"><p>In jedem aktuellen Browser, als App für Windows, macOS und Linux sowie für Android und iOS. Orbit hält alles automatisch auf dem gleichen Stand.</p></div>
       </details>
       <details>
-        <summary>Kann ich jederzeit kündigen?</summary>
-        <p>Natürlich. Plus und Schule &amp; Team sind monatlich kündbar. Deine Dateien bleiben erhalten und du fällst automatisch auf den Free-Tarif zurück.</p>
+        <summary>Was passiert, wenn ich Plus kündige?</summary>
+        <div class="ans"><p>Du wechselst automatisch zu Free. Deine Dateien bleiben erhalten; liegt mehr als 15 GB in Orbit, kannst du weiterhin alles ansehen und herunterladen, aber nichts Neues hochladen.</p></div>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ============ ÜBER UNS ============ -->
-<section class="section" id="ueber">
-  <div class="container about">
-    <div class="about-copy">
-      <span class="kicker">Über uns</span>
-      <h2>Ein Projekt von <span class="grad-text">Andrerer</span>.</h2>
-      <p>
-        Open360 entsteht bei Andrerer mit einer einfachen Idee: Gute Office-Software sollte offen,
-        fair und für alle zugänglich sein – egal ob für die Hausübung, den Verein oder das eigene Unternehmen.
-      </p>
-      <p>
-        Wir entwickeln Open360 mit viel Liebe zum Detail und hören genau zu, was unsere Nutzerinnen und Nutzer brauchen.
-        Hast du eine Idee oder Feedback? Schreib uns!
-      </p>
-      <a href="#kontakt" class="btn btn-primary">Feedback geben</a>
+<!-- ================= Abschluss ================= -->
+<section class="closer" id="kontakt">
+  <svg class="closer-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="22" stroke-dasharray="420 83" id="closerRing"/><circle cx="160" cy="40" r="14" fill="currentColor"/></svg>
+  <div class="wrap">
+    <h2>Fang heute an.<br><em>Es kostet nichts.</em></h2>
+    <div class="closer-row">
+      <a href="#preise" class="btn btn-ink btn-lg">Open360 öffnen</a>
+      <form class="notify" id="notify" novalidate>
+        <label for="mail">Oder lass dich über Neuigkeiten informieren</label>
+        <div class="notify-field">
+          <input id="mail" name="mail" type="email" placeholder="name@beispiel.at" autocomplete="email" required>
+          <button type="submit">Eintragen</button>
+        </div>
+        <p class="notify-msg" id="notifyMsg" role="status" aria-live="polite"></p>
+      </form>
     </div>
-    <div class="about-orbit" aria-hidden="true">
-      <div class="orbit-ring r1"></div>
-      <div class="orbit-ring r2"></div>
-      <div class="orbit-center">
-        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="url(#brandGrad)" stroke-width="9" stroke-dasharray="120 18" stroke-linecap="round" transform="rotate(-60 32 32)"/><circle cx="32" cy="32" r="6" fill="#0d1326"/></svg>
-      </div>
-      <div class="orbit-spin">
-        <span class="app-icon i-scribe" style="--a:0deg">S</span>
-        <span class="app-icon i-grid" style="--a:72deg">G</span>
-        <span class="app-icon i-stage" style="--a:144deg">St</span>
-        <span class="app-icon i-folio" style="--a:216deg">F</span>
-        <span class="app-icon i-orbit" style="--a:288deg">O</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CTA ============ -->
-<section class="cta" id="kontakt">
-  <div class="container cta-inner">
-    <h2>Bereit für dein neues Büro?</h2>
-    <p>Trag dich ein und erfahre als Erste:r, wenn neue Funktionen starten.</p>
-    <form class="signup" id="signupForm" novalidate>
-      <label for="email" class="sr-only">E-Mail-Adresse</label>
-      <input type="email" id="email" name="email" placeholder="deine@email.at" required>
-      <button type="submit" class="btn btn-light">Eintragen</button>
-    </form>
-    <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
   </div>
 </section>
 
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <a href="#top" class="brand light">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="url(#brandGrad)" stroke-width="9" stroke-dasharray="120 18" stroke-linecap="round" transform="rotate(-60 32 32)"/><circle cx="32" cy="32" r="6" fill="currentColor"/></svg>
-        <span>Open<b>360</b></span>
-      </a>
-      <p>Die offene Office-Suite.<br>Ein Projekt von Andrerer.</p>
+<!-- ================= Fußzeile ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-about">
+        <a href="#top" class="wordmark light"><svg class="logo"><use href="#logo"/></svg><span>Open360</span></a>
+        <p>Die offene Office-Suite.<br>Ein Projekt von Andrerer.</p>
+      </div>
+      <nav aria-label="Programme">
+        <p class="foot-h">Programme</p>
+        <a href="#programme">Scribe</a><a href="#programme">Grid</a><a href="#programme">Stage</a><a href="#programme">Folio</a><a href="#programme">Orbit</a>
+      </nav>
+      <nav aria-label="Open360">
+        <p class="foot-h">Open360</p>
+        <a href="#haltung">Haltung</a><a href="#schulen">Für Schulen</a><a href="#preise">Preise</a><a href="#fragen">Fragen</a>
+      </nav>
+      <nav aria-label="Rechtliches">
+        <p class="foot-h">Rechtliches</p>
+        <a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a>
+      </nav>
     </div>
-    <div class="footer-col">
-      <h4>Apps</h4>
-      <a href="#apps">Scribe</a>
-      <a href="#apps">Grid</a>
-      <a href="#apps">Stage</a>
-      <a href="#apps">Folio</a>
-      <a href="#apps">Orbit</a>
+    <p class="foot-mark" aria-hidden="true"><span style="--i:0">O</span><span style="--i:1">p</span><span style="--i:2">e</span><span style="--i:3">n</span><span style="--i:4">3</span><span style="--i:5">6</span><span style="--i:6">0</span></p>
+    <div class="foot-base">
+      <span>© <span id="year">2026</span> Andrerer</span>
+      <span>Entwickelt in Österreich</span>
     </div>
-    <div class="footer-col">
-      <h4>Produkt</h4>
-      <a href="#funktionen">Funktionen</a>
-      <a href="#preise">Preise</a>
-      <a href="#faq">FAQ</a>
-      <a href="#">Download</a>
-    </div>
-    <div class="footer-col">
-      <h4>Rechtliches</h4>
-      <a href="#">Impressum</a>
-      <a href="#">Datenschutz</a>
-      <a href="#">AGB</a>
-    </div>
-  </div>
-  <div class="container footer-bottom">
-    <span>© <span id="year">2026</span> Andrerer · Open360</span>
-    <span>Mit ♥ in Österreich entwickelt</span>
   </div>
 </footer>
 
