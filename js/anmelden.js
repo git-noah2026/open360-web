@@ -36,8 +36,10 @@ if (!configured) {
   busy(true);
 }
 
-// Schon angemeldet? Dann direkt weiter.
-watchUser((user) => { if (user) location.replace(next); });
+// Schon angemeldet? Dann direkt weiter – außer mitten in der Registrierung,
+// sonst ginge es weiter, bevor der Name gespeichert ist.
+let registering = false;
+watchUser((user) => { if (user && !registering) location.replace(next); });
 
 $("#peek").addEventListener("click", (e) => {
   const show = form.password.type === "password";
@@ -54,10 +56,14 @@ form.addEventListener("submit", async (e) => {
   if (!pw) return say("Bitte gib dein Passwort ein.");
   busy(true); say("");
   try {
-    if (mode === "login") await signIn(email, pw);
-    else await register(form.name.value.trim(), email, pw);
-    // Weiterleitung übernimmt watchUser
+    if (mode === "login") await signIn(email, pw); // Weiterleitung übernimmt watchUser
+    else {
+      registering = true;
+      await register(form.name.value.trim(), email, pw);
+      location.replace(next);
+    }
   } catch (err) {
+    registering = false;
     say(explain(err)); busy(false);
     form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
   }
